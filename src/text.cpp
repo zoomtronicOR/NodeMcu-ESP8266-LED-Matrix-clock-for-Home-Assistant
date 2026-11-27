@@ -176,6 +176,7 @@ static void transliterate(const char* in, char* out, size_t outSize, bool toCyr)
     }
     if (!done) out[n++] = *in++;
   }
+  if (*in) n = utf8Trim(out, n);  // skraćeno: bez polovine poslednjeg znaka
   out[n] = '\0';
 }
 

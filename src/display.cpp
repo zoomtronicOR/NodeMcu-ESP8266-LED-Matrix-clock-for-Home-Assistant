@@ -402,7 +402,7 @@ static bool startNextSensorValue() {
 // Stranica "Napolju": natpis pa izabrane stavke, jedna za drugom. Natpis i prva stavka idu
 // zajedno ("Napolju 12.3°C") ako staju na ekran.
 constexpr uint8_t W_ITEMS_MAX = 7;
-static char wItems[W_ITEMS_MAX][56];
+static char wItems[W_ITEMS_MAX][80];
 static uint8_t wCount = 0;
 
 static void wAdd(const char* s) {
@@ -420,7 +420,7 @@ static bool fitsText(const char* s) {
 static bool startWeather() {
   WeatherData w;
   if (!weatherData(w)) return false;
-  char vals[6][56];
+  char vals[6][80];
   uint8_t n = 0;
   char word[24];
   if (cfg.owm.showTemp) snprintf_P(vals[n++], sizeof(vals[0]), PSTR("%.1f°C"), w.temp);
